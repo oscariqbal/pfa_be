@@ -70,6 +70,6 @@ model Transaction {
   sourceWalletId          Int?
   destinationWalletId     Int?
 
-  sourceWallet            Wallet?           @relation("TransactionSourceWallet", fields: [sourceWalletId], references: [id])
-  destinationWallet       Wallet?           @relation("TransactionDestinationWallet", fields: [destinationWalletId], references: [id])
+  sourceWallet            Wallet?           @relation("TransactionSourceWallet", fields: [sourceWalletId], references: [id], onDelete: Restrict)
+  destinationWallet       Wallet?           @relation("TransactionDestinationWallet", fields: [destinationWalletId], references: [id], onDelete: Restrict)
 }

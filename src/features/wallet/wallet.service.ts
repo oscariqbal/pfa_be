@@ -73,6 +73,24 @@ export async function remove(walletId: number, userId: number) {
     })
   }
 
+  const transactions = await prisma.transaction.findFirst({
+    where: {
+      OR: [
+        { sourceWalletId: walletId },
+        { destinationWalletId: walletId }
+      ]
+    },
+    select: {
+      id: true
+    }
+  })
+
+  if (transactions) {
+    throw new AppError(409, {
+      general: ["Cannot delete wallet with existing transactions"]
+    })
+  }
+
   await prisma.wallet.delete({
     where: {
       id: walletId

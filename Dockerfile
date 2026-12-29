@@ -1,4 +1,4 @@
-# base
+# Base
 FROM node:24.22.1-bookworm-slim AS base
 
 WORKDIR /app
@@ -8,14 +8,14 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 
-# deps
+# Dependencies
 FROM base AS deps
   
 COPY package*.json ./
 RUN PUPPETEER_SKIP_DOWNLOAD=true npm ci
 
 
-# dev
+# Development
 FROM base AS dev
 
 ENV NODE_ENV=development
@@ -28,7 +28,7 @@ RUN DATABASE_URL="postgresql://placeholder:placeholder@localhost:5432/placeholde
 CMD ["npm", "run", "dev"]
 
 
-# builder
+# Builder
 FROM base AS builder
 
 COPY --from=deps /app/node_modules ./node_modules
@@ -41,10 +41,11 @@ RUN npm run build
 RUN npm prune --omit=dev
 
 
-# runner
+# Runner
 FROM base AS runner
 
 ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
 
 COPY package*.json ./
 COPY --from=builder /app/node_modules ./node_modules
@@ -57,7 +58,7 @@ EXPOSE 5555
 CMD ["node", "dist/server.js"]
 
 
-# migrator
+# Migrator
 FROM base AS migrator
 
 COPY --from=deps /app/node_modules ./node_modules
