@@ -41,6 +41,8 @@ jobs:
 
       - name: generate prisma client
         run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://user:password@localhost:5432/pfa_db
 
       - name: run lint
         run: npm run lint
