@@ -40,7 +40,7 @@ jobs:
         run: npm ci
 
       - name: generate prisma client
-        run: npx prisma generate
+        run: npm run prisma:generate
         env:
           DATABASE_URL: postgresql://user:password@localhost:5432/pfa_db
 

@@ -35,6 +35,8 @@
     "dev": "tsx watch src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
+    "prisma:generate": "prisma generate --generator client",
+    "prisma:erd": "prisma generate --generator erd",
     "docker:dev": "docker compose --env-file .env.dev -f compose.yml -f compose.dev.yml",
     "docker:test": "docker compose --env-file .env.test -f compose.yml -f compose.test.yml",
     "docker:prod": "docker compose --env-file .env.prod -f compose.yml -f compose.prod.yml"
