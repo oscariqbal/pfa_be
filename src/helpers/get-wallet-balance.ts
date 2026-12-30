@@ -52,14 +52,15 @@ export async function getWalletBalance(walletId: number, excludeTransactionId? :
     })
   ])
 
-  const walletBalance = 
-  (walletIncome._sum.amount ?? new Prisma.Decimal(0))
-  .plus
-  (walletTransferIncome._sum.amount ?? new Prisma.Decimal(0))
-  .sub
-  (walletExpense._sum.amount ?? new Prisma.Decimal(0))
-  .sub
-  (walletTransferExpense._sum.amount ?? new Prisma.Decimal(0))
+  const walletBalance = (
+    walletIncome._sum.amount ?? new Prisma.Decimal(0)
+  ).plus(
+    walletTransferIncome._sum.amount ?? new Prisma.Decimal(0)
+  ).sub(
+    walletExpense._sum.amount ?? new Prisma.Decimal(0)
+  ).sub(
+    walletTransferExpense._sum.amount ?? new Prisma.Decimal(0)
+  )
 
   return walletBalance
 }

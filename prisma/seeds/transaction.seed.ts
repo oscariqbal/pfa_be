@@ -80,11 +80,12 @@ export default async function transactionSeed(count: number) {
           destinationWalletId = null
           amount = faker.finance.amount({ min: 1, max: sourceWallet?.balance, dec: 0})
           break
-        case "TRANSFER":
+        case "TRANSFER": {
           const eligibleDestinationWalletIds = userWallets.map((wallet) => wallet.id)
           
           destinationWalletId = faker.helpers.arrayElement(eligibleDestinationWalletIds.filter((id) => id !== sourceWalletId))
           amount = faker.finance.amount({ min: 1, max: sourceWallet?.balance, dec: 0})
+        }
       }
 
       const transaction = buildTransaction({type, sourceWalletId, destinationWalletId, amount, datetime})

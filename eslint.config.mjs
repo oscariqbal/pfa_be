@@ -1,4 +1,3 @@
-2
 import { defineConfig, globalIgnores } from "eslint/config";
 import js from "@eslint/js";
 import tseslint from "typescript-eslint";
@@ -20,6 +19,16 @@ const eslintConfig = defineConfig([
     ],
     languageOptions: {
       globals: globals.node,
+    },
+    // this code below created for handling lint error in .src\app.ts (56:53)
+    // express error handling middleware must use all four parameters (err, req, res, next)
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        {
+          argsIgnorePattern: "^_",
+        },
+      ],
     },
   },
 ]);
